@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/productos")
@@ -24,7 +25,13 @@ public class ProductoController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Producto>> obtenerTodos(){
-        return ResponseEntity.ok(productoRepository.findAll());
+    public Iterable<Producto> obtenerTodos(){
+        return productoRepository.findAll();
     }
+
+    @GetMapping("{id}")
+    public Optional<Producto> obtenerPorId(@PathVariable Long id){
+        return productoRepository.findById(id);
+    }
+
 }
